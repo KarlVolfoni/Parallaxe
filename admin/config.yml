@@ -1,5 +1,5 @@
-# Page d'administration de Parallaxe (Decap CMS).
-# Connexion avec le compte GitHub ; chaque publication met le site à jour en une minute environ.
+# Page d'administration de Parallaxe (Sveltia CMS, compatible Decap).
+# Connexion : jeton d'accès GitHub (bouton « Se connecter avec un jeton d'accès »).
 backend:
   name: github
   repo: KarlVolfoni/parallaxe
@@ -15,10 +15,10 @@ backend:
 # Les brouillons sont enregistrés à part : seul le bouton « Publier » met le site à jour.
 publish_mode: editorial_workflow
 
-locale: fr
-site_url: /
-display_url: /
-logo_url: /admin/logo.svg
+site_url: https://parallaxe-d6pe.netlify.app
+display_url: https://parallaxe-d6pe.netlify.app
+logo:
+  src: /admin/logo.svg
 media_folder: images
 public_folder: /images
 slug:
@@ -128,7 +128,6 @@ collections:
 
   - name: reglages
     label: Accueil
-    delete: false
     editor: { preview: false }
     files:
       - name: accueil
