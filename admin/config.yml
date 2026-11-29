@@ -2,7 +2,7 @@
 # Connexion : jeton d'accès GitHub (bouton « Se connecter avec un jeton d'accès »).
 backend:
   name: github
-  repo: KarlVolfoni/parallaxe
+  repo: KarlVolfoni/Parallaxe
   branch: main
   commit_messages:
     create: "Nouveau : {{slug}}"
