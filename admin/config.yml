@@ -1,0 +1,167 @@
+# Page d'administration de Parallaxe (Decap CMS).
+# Connexion avec le compte GitHub ; chaque publication met le site à jour en une minute environ.
+backend:
+  name: github
+  repo: KarlVolfoni/parallaxe
+  branch: main
+  commit_messages:
+    create: "Nouveau : {{slug}}"
+    update: "Modifié : {{slug}}"
+    delete: "Supprimé : {{slug}}"
+    uploadMedia: "Image ajoutée : {{path}}"
+    deleteMedia: "Image supprimée : {{path}}"
+    openAuthoring: "{{message}}"
+
+# Les brouillons sont enregistrés à part : seul le bouton « Publier » met le site à jour.
+publish_mode: editorial_workflow
+
+locale: fr
+site_url: /
+display_url: /
+logo_url: /admin/logo.svg
+media_folder: images
+public_folder: /images
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: textes
+    label: Textes
+    label_singular: Texte
+    description: "Essais et notes du carnet. Le nom de la page vient du titre à la première publication."
+    folder: contenu/textes
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{titre}}"
+    identifier_field: titre
+    summary: "{{titre}} · {{type}} · {{date}}"
+    sortable_fields: [date, titre, type]
+    view_filters:
+      - { label: Essais, field: type, pattern: essai }
+      - { label: Notes, field: type, pattern: note }
+    fields:
+      - { name: titre, label: Titre, widget: string }
+      - name: type
+        label: Format
+        widget: select
+        default: essai
+        options:
+          - { label: "Essai (texte long)", value: essai }
+          - { label: "Note du carnet", value: note }
+      - name: forme
+        label: "Genre de la note"
+        hint: "Seulement pour une note : Lecture, Écoute, Observation, Objection, Poème…"
+        widget: string
+        required: false
+      - name: theme
+        label: Thème
+        widget: select
+        options:
+          - { label: Politique, value: pouvoirs }
+          - { label: Idées, value: idees }
+          - { label: Sciences, value: sciences }
+          - { label: Arts, value: arts }
+      - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, picker_utc: true }
+      - { name: chapeau, label: Chapeau, hint: "Une phrase sous le titre.", widget: text }
+      - name: image
+        label: Image
+        hint: "Facultatif. Sans image, le signe du thème s'affiche."
+        widget: image
+        required: false
+        choose_url: false
+      - { name: alt, label: "Description de l'image", hint: "Pour les lecteurs qui ne voient pas l'image.", widget: string, required: false }
+      - name: body
+        label: Texte
+        hint: "Les intertitres se font avec « Titre 2 ». Les espaces avant ? ! : ; et dans les guillemets sont ajoutées toutes seules."
+        widget: markdown
+        buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+        editor_components: [image]
+        modes: [rich_text, raw]
+      - name: references
+        label: Références
+        hint: "Une ligne par référence. Un titre d'œuvre placé entre deux astérisques passe en italique."
+        label_singular: référence
+        widget: list
+        field: { name: reference, label: Référence, widget: string }
+        required: false
+      - name: suites
+        label: "À lire ensuite"
+        hint: "Deux textes conseillés. Laisser vide pour un choix automatique."
+        widget: relation
+        collection: textes
+        value_field: "{{slug}}"
+        search_fields: [titre]
+        display_fields: [titre]
+        multiple: true
+        max: 2
+        required: false
+      - { name: exemple, label: "Marquer « Texte d'exemple »", widget: boolean, default: false, required: false }
+
+  - name: dossiers
+    label: Dossiers
+    label_singular: Dossier
+    folder: contenu/dossiers
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "dossier-{{titre}}"
+    identifier_field: titre
+    fields:
+      - { name: titre, label: Titre, widget: string }
+      - { name: etat, label: État, hint: "Par exemple : Dossier en cours, Dossier terminé.", widget: string, default: "Dossier en cours" }
+      - { name: intro, label: Présentation, widget: text }
+      - name: textes
+        label: Textes du dossier
+        hint: "Dans l'ordre de lecture."
+        widget: relation
+        collection: textes
+        value_field: "{{slug}}"
+        search_fields: [titre]
+        display_fields: [titre]
+        multiple: true
+        required: false
+
+  - name: reglages
+    label: Accueil
+    delete: false
+    editor: { preview: false }
+    files:
+      - name: accueil
+        label: "Réglages de l'accueil"
+        file: contenu/reglages.json
+        fields:
+          - name: une
+            label: "Essai à la une"
+            hint: "Laisser vide pour mettre le dernier essai."
+            widget: relation
+            collection: textes
+            value_field: "{{slug}}"
+            search_fields: [titre]
+            display_fields: [titre]
+            required: false
+          - name: dossier_une
+            label: "Dossier mis en avant"
+            widget: relation
+            collection: dossiers
+            value_field: "{{slug}}"
+            search_fields: [titre]
+            display_fields: [titre]
+            required: false
+          - name: carnet_une
+            label: "Notes du carnet à l'accueil"
+            hint: "Trois au plus. Laisser vide pour les trois dernières."
+            widget: relation
+            collection: textes
+            value_field: "{{slug}}"
+            search_fields: [titre]
+            display_fields: [titre]
+            multiple: true
+            max: 3
+            required: false
+          - { name: apercu, label: "Afficher le bandeau « Aperçu » en haut du site", widget: boolean, default: false, required: false }
+          - { name: apercu_texte, label: "Texte du bandeau", widget: string, required: false, default: "Les textes sont des exemples, en attendant les vrais." }

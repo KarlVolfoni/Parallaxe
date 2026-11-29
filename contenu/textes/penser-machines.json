@@ -1,0 +1,19 @@
+{
+  "titre": "Penser avec les machines",
+  "type": "essai",
+  "theme": "sciences",
+  "date": "2026-11-14",
+  "chapeau": "Ce que nous déléguons lorsque nous confions notre jugement à une machine.",
+  "references": [
+    "Joseph Weizenbaum, *Computer Power and Human Reason. From Judgment to Calculation*, 1976.",
+    "Günther Anders, *L’Obsolescence de l’homme*, 1956.",
+    "Hannah Arendt, *Condition de l’homme moderne*, 1958."
+  ],
+  "suites": [
+    "jouer-machine",
+    "relire-condorcet"
+  ],
+  "exemple": true,
+  "brouillon": false,
+  "body": "Nous déléguons depuis toujours. La mémoire à l’écriture, le calcul à la calculatrice, l’orientation au GPS. Chaque fois, quelqu’un a prédit un appauvrissement de l’esprit, et chaque fois l’esprit s’est déplacé vers autre chose. Il serait tentant de ranger l’intelligence artificielle dans la même série et de passer à la suite.\n\nCe serait aller trop vite. Les outils précédents exécutaient une opération que nous avions définie. Les systèmes actuels proposent une réponse à une question que nous n’avons parfois pas fini de formuler. Ce que nous leur confions ressemble moins à un calcul qu’à un jugement.\n\n## Calculer et juger\n\nJoseph Weizenbaum, l’auteur du programme ELIZA, tenait à cette distinction dès 1976. Une machine peut décider, au sens où elle tranche entre des options selon une règle. Choisir suppose autre chose : savoir ce que l’on engage et pouvoir en répondre.\n\nJuger, c’est peser des raisons que l’on pourrait ensuite défendre devant quelqu’un. Quand nous reprenons la recommandation d’un système sans pouvoir dire pourquoi elle est bonne, nous obtenons le résultat du jugement sans l’avoir exercé. Le gain de temps est réel. La perte est plus discrète : une faculté que l’on n’exerce plus s’émousse, et l’on finit par ne plus reconnaître une mauvaise réponse.\n\n> Une machine qui répond bien sans répondre de rien.\n\n## Ce qui reste à faire soi-même\n\nTrois gestes, au moins, ne se délèguent pas sans dommage : formuler la question, fixer le critère d’une bonne réponse et assumer la décision. Tout le reste peut être confié à la machine, à condition de garder la main sur ces trois-là.\n\n## L’objection\n\nOn dira que nous faisons déjà confiance à des médecins, à des pilotes et à des encyclopédies sans refaire leurs raisonnements. La délégation du jugement est la condition ordinaire de la vie en société.\n\nL’objection est sérieuse. Elle oublie pourtant que le médecin répond de son diagnostic. Il peut être interrogé, contredit, poursuivi. La confiance que nous accordons à un expert repose sur cette responsabilité. Une machine qui répond bien sans répondre de rien demande une autre forme de prudence, et nous ne l’avons pas encore inventée.\n"
+}

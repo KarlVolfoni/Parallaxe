@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}</style>
+<title>Parallaxe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Parallaxe, revue d'auteur. Idées, puissances et façons de vivre.">
+<meta name="author" content="Aleksa Radicevic">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Mise en page : une affiche découpée en bandes par de gros filets noirs.
+   Chaque bande a une étiquette rouge à gauche et son contenu en colonnes séparées par des filets verticaux. */
+:root {
+  --papier: #fbf4ec;
+  --encre: #121010;
+  --rouge: #e3170a;
+  --gris: #625a53;
+  --plaque: #fbf4ec;        /* fond des images, reste ivoire dans les deux thèmes */
+  --plaque-encre: #121010;
+  --sur-rouge: #fff6ec;
+
+  --titre: "Anton", "Haettenschweiler", "Impact", "Arial Narrow Bold", sans-serif;
+  --etiquette: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --texte: "Source Serif 4", "Iowan Old Style", Georgia, "Times New Roman", serif;
+
+  --filet: 4px solid var(--encre);
+  --filet-fin: 1.5px solid var(--encre);
+  --large: 78rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papier: #131110; --encre: #f5ecdf; --rouge: #f3291c; --gris: #a89e93;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papier: #131110; --encre: #f5ecdf; --rouge: #f3291c; --gris: #a89e93;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--texte);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--rouge); outline-offset: 3px; }
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { text-wrap: balance; }
+
+.cadre {
+  max-width: var(--large);
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 48rem) {
+  .cadre { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+}
+
+/* ---------- Petites pièces ---------- */
+.etiquette {
+  font-family: var(--etiquette);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--rouge);
+  line-height: 1.2;
+}
+.etiquette a { text-decoration: none; }
+.etiquette a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.tampon {
+  display: inline-block;
+  font-family: var(--etiquette);
+  font-weight: 700;
+  font-size: .82rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--rouge);
+  border: 2px solid var(--rouge);
+  padding: .1em .55em .12em;
+  transform: rotate(-2.5deg);
+  white-space: nowrap;
+}
+.lien-rouge {
+  font-family: var(--etiquette);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--rouge);
+  text-decoration: none;
+  border-bottom: 3px solid var(--rouge);
+  padding-bottom: .1em;
+}
+.lien-rouge:hover { color: var(--encre); border-color: var(--encre); }
+.meta {
+  font-family: var(--etiquette);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: .03em;
+  color: var(--gris);
+}
+
+/* ---------- Bandeau d'aperçu ---------- */
+.avis {
+  background: var(--encre);
+  color: var(--papier);
+  font-family: var(--etiquette);
+  font-weight: 600;
+  font-size: .95rem;
+  letter-spacing: .04em;
+}
+.avis .cadre { padding-block: .45rem; }
+.avis b { color: var(--rouge); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; margin-right: .5em; }
+
+/* ---------- En-tête ---------- */
+.entete .cadre > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: .5rem 1.75rem;
+  padding-block: 1.1rem .9rem;
+  border-bottom: var(--filet);
+}
+.logo {
+  font-family: var(--titre);
+  font-size: clamp(3.4rem, 9vw, 6.4rem);
+  line-height: .9;
+  color: var(--rouge);
+  text-decoration: none;
+  letter-spacing: -.01em;
+  padding-top: .12em;
+}
+.signature {
+  font-family: var(--etiquette);
+  font-weight: 600;
+  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  line-height: 1.15;
+  border-left: var(--filet-fin);
+  padding: .5em 0 .5em 1.1rem;
+  margin-bottom: .55rem;
+  max-width: 15em;
+}
+.signature b { display: block; font-weight: 700; color: var(--rouge); margin-top: .2em; white-space: nowrap; }
+.nav { margin-left: auto; margin-bottom: .55rem; }
+.nav ul { display: flex; flex-wrap: wrap; gap: .2rem clamp(1rem, 1.6vw, 1.3rem); }
+.nav a {
+  font-family: var(--etiquette);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 1.8vw, 1.4rem);
+  text-decoration: none;
+  padding-block: .3em;
+  display: inline-block;
+  border-bottom: 3px solid transparent;
+}
+.nav a:hover { color: var(--rouge); }
+.nav a[aria-current="page"] { border-bottom-color: var(--rouge); }
+@media (max-width: 47.99rem) {
+  .nav { margin-left: 0; width: 100%; margin-bottom: 0; border-top: var(--filet-fin); padding-top: .3rem; }
+  .nav ul { justify-content: space-between; }
+}
+
+main:focus { outline: none; }
+
+/* ---------- Bandes ---------- */
+.bande { border-bottom: var(--filet); padding-block: 1.5rem 1.9rem; }
+.bande:last-child { border-bottom: 0; }
+
+/* Grand essai */
+.une {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  padding-block: 1.4rem 0;
+}
+.une-texte { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding-bottom: 1.6rem; min-width: 0; }
+.une h1 {
+  font-family: var(--titre);
+  font-weight: 400;
+  font-size: clamp(2.9rem, 12.5vw, 4.4rem);
+  line-height: .98;
+  letter-spacing: -.012em;
+}
+.une h1 a { text-decoration: none; }
+.une h1 a:hover { color: var(--rouge); }
+.une .chapeau { font-size: clamp(1.25rem, 2.1vw, 1.6rem); line-height: 1.3; }
+.plaque { background: var(--plaque); overflow: hidden; }
+.plaque img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; clip-path: inset(4px); }
+@media (min-width: 60rem) {
+  .une { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+  .une h1 { font-size: clamp(3.6rem, 6.3vw, 5.9rem); }
+  .une-texte { position: relative; z-index: 1; margin-right: -3rem; }
+}
+
+/* Dossier et carnet en accueil */
+.rangee { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+.rangee-tete { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; min-width: 0; }
+.rangee-tete h2 { font-family: var(--titre); font-weight: 400; font-size: clamp(2.3rem, 4.6vw, 3.6rem); line-height: 1; }
+.rangee-tete h2 a { text-decoration: none; }
+.rangee-tete h2 a:hover { color: var(--rouge); }
+.colonnes { display: grid; grid-template-columns: minmax(0, 1fr); }
+.colonnes > li { padding-block: 1rem; border-top: var(--filet-fin); min-width: 0; }
+.piece { display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; }
+.piece h3 { font-family: var(--titre); font-weight: 400; font-size: clamp(1.7rem, 2.5vw, 2.15rem); line-height: 1.05; }
+.piece h3 a, .note h3 a { text-decoration: none; }
+.piece h3 a:hover, .note h3 a:hover { color: var(--rouge); }
+.piece h3::after, .note h3::after {
+  content: ""; display: block; width: 4.2rem; height: 3px; background: var(--rouge); margin-top: .55rem;
+}
+.piece p, .note p { font-size: 1rem; line-height: 1.4; color: var(--gris); }
+.piece p.etiquette, .note p.etiquette { color: var(--rouge); font-size: .98rem; line-height: 1.2; }
+.note { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; }
+.note h3 { font-family: var(--texte); font-weight: 400; font-size: clamp(1.45rem, 2.2vw, 1.85rem); line-height: 1.15; }
+@media (min-width: 60rem) {
+  .rangee { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 2rem; align-items: center; }
+  .rangee.dossier { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); }
+  .colonnes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .colonnes > li { border-top: 0; border-left: var(--filet-fin); padding: .6rem 1.5rem 1rem 2rem; }
+}
+
+/* Territoires : bande inversée */
+.inverse { background: var(--encre); color: var(--papier); }
+.inverse .cadre { padding-block: 2rem 2.4rem; }
+.territoires-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; margin-bottom: 1.5rem; }
+.territoires-tete h2 { font-family: var(--titre); font-weight: 400; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; }
+.territoires { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0; }
+.territoires > li { border-top: 1.5px solid var(--papier); min-width: 0; }
+.territoire {
+  display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 1rem; align-items: start;
+  padding: 1.1rem 1.25rem 1.2rem 0; text-decoration: none; height: 100%;
+}
+.territoire svg { width: 3.4rem; height: 3.4rem; }
+.territoire strong { font-family: var(--etiquette); font-weight: 700; font-size: 1.4rem; line-height: 1.1; display: block; }
+.territoire span { display: block; font-size: .98rem; line-height: 1.35; opacity: .8; margin-top: .3rem; }
+.territoire:hover strong { color: var(--rouge); }
+
+/* Lettre */
+.lettre { background: var(--rouge); color: var(--sur-rouge); }
+.lettre .cadre { padding-block: 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 3rem; }
+.lettre h2 { font-family: var(--titre); font-weight: 400; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; }
+.lettre p { font-size: 1.15rem; line-height: 1.35; max-width: 34rem; }
+.lettre .tampon { color: var(--sur-rouge); border-color: var(--sur-rouge); font-size: .95rem; }
+
+/* ---------- Pages de liste ---------- */
+.tete-page { padding-block: 1.6rem 1.5rem; border-bottom: var(--filet); display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; }
+.tete-page h1 { font-family: var(--titre); font-weight: 400; font-size: clamp(3rem, 9vw, 6rem); line-height: .98; letter-spacing: -.01em; }
+.tete-page .intro { font-size: clamp(1.15rem, 1.9vw, 1.4rem); line-height: 1.35; max-width: 40rem; }
+.liste > li { border-bottom: var(--filet-fin); }
+.liste > li:last-child { border-bottom: 0; }
+.ligne { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem 2rem; padding-block: 1.4rem 1.6rem; }
+.ligne-tete { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
+.ligne h2 { font-family: var(--titre); font-weight: 400; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.02; }
+.ligne.fine h2 { font-family: var(--texte); font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.15; }
+.ligne h2 a { text-decoration: none; }
+.ligne h2 a:hover { color: var(--rouge); }
+.ligne .chapeau { font-size: 1.15rem; line-height: 1.4; max-width: 38rem; }
+@media (min-width: 60rem) {
+  .ligne { grid-template-columns: 15rem minmax(0, 1fr); }
+  .ligne-tete { flex-direction: column; align-items: flex-start; gap: .5rem; padding-top: .5rem; }
+}
+.puces { display: flex; flex-wrap: wrap; gap: .5rem; padding-block: 1.1rem; border-bottom: var(--filet-fin); }
+.puces a {
+  font-family: var(--etiquette); font-weight: 700; font-size: 1.05rem; letter-spacing: .03em;
+  text-decoration: none; border: 1.5px solid var(--encre); padding: .25em .8em .3em;
+}
+.puces a:hover { border-color: var(--rouge); color: var(--rouge); }
+.puces a[aria-current="true"] { background: var(--encre); color: var(--papier); }
+.bloc-territoire { padding-block: 1.6rem .4rem; border-bottom: var(--filet); }
+.bloc-territoire:last-child { border-bottom: 0; }
+.bloc-territoire > header { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 1.1rem; align-items: start; margin-bottom: .6rem; }
+.bloc-territoire > header svg { width: 4rem; height: 4rem; }
+.bloc-territoire h2 { font-family: var(--titre); font-weight: 400; font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1; }
+.bloc-territoire header p { margin-top: .5rem; max-width: 40rem; }
+.bloc-territoire header .angle { font-style: italic; color: var(--gris); }
+.bloc-territoire .liste { border-top: var(--filet-fin); margin-top: 1rem; }
+
+/* ---------- Page de lecture ---------- */
+.article-tete { padding-block: 1.6rem 1.4rem; display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
+.article-tete h1 { font-family: var(--titre); font-weight: 400; font-size: clamp(2.7rem, 9.5vw, 5.6rem); line-height: .98; letter-spacing: -.012em; max-width: 14em; }
+.article-tete.fine h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); }
+.article-tete .chapeau { font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.3; max-width: 36rem; }
+.article-infos { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.2rem; }
+.affiche { position: relative; background: var(--plaque); color: var(--plaque-encre); overflow: hidden; border-block: var(--filet); }
+.affiche.photo img { display: block; width: 100%; height: auto; max-height: 30rem; object-fit: cover; object-position: center 35%; mix-blend-mode: multiply; }
+.affiche.signe { height: clamp(9rem, 24vw, 15rem); }
+.affiche.signe::before {
+  content: ""; position: absolute; left: 8%; top: 50%; width: clamp(11rem, 30vw, 20rem); aspect-ratio: 1;
+  background: var(--rouge); border-radius: 50%; transform: translateY(-38%);
+}
+.affiche.signe::after {
+  content: ""; position: absolute; inset: 0 0 0 45%;
+  background-image: radial-gradient(circle, var(--plaque-encre) 1.3px, transparent 1.6px);
+  background-size: 9px 9px; opacity: .55;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%); mask-image: linear-gradient(90deg, transparent, #000 70%);
+}
+.affiche.signe svg { position: absolute; z-index: 1; height: 82%; aspect-ratio: 1; left: clamp(22%, 30vw, 34%); bottom: 0; }
+
+.article-corps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem 3rem; padding-block: 1.8rem 2.5rem; }
+.marge { display: flex; flex-direction: column; gap: .9rem; align-items: flex-start; }
+.marge dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .15rem 1rem; font-family: var(--etiquette); font-size: 1.05rem; }
+.marge dt { color: var(--gris); font-weight: 500; }
+.marge dd { margin: 0; font-weight: 700; }
+.marge dd a { text-decoration-color: var(--rouge); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.marge dd a:hover { color: var(--rouge); }
+.prose { max-width: 36rem; min-width: 0; font-size: 1.1875rem; line-height: 1.62; }
+.prose > * + * { margin-top: 1.15em; }
+.prose h2 { font-family: var(--etiquette); font-weight: 700; font-size: 1.65rem; line-height: 1.15; margin-top: 2em; }
+.prose h2 + p { margin-top: .5em; }
+.prose > p:first-of-type::first-letter {
+  font-family: var(--titre); color: var(--rouge); float: left;
+  font-size: 4.3em; line-height: .82; padding: .06em .09em 0 0;
+}
+.prose blockquote {
+  font-family: var(--titre); font-size: clamp(1.7rem, 4.6vw, 2.3rem); line-height: 1.08;
+  border-top: var(--filet); border-bottom: var(--filet); padding-block: .7em .75em; margin-block: 1.6em;
+  text-wrap: balance;
+}
+.prose a { text-decoration-color: var(--rouge); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.references { margin-top: 2.8em !important; }
+.references h2, .suite h2 { font-family: var(--etiquette); font-weight: 700; font-size: 1.05rem; letter-spacing: .07em; text-transform: uppercase; color: var(--rouge); margin: 0; }
+.references ul { margin-top: .5rem; border-top: var(--filet); }
+.references li { padding-block: .65rem; border-bottom: var(--filet-fin); font-size: 1.02rem; line-height: 1.4; }
+.references li:last-child { border-bottom: 0; }
+@media (min-width: 60rem) {
+  .article-corps { grid-template-columns: 15rem minmax(0, 36rem); }
+  .marge { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1.5rem); align-self: start; }
+  .marge dl { grid-template-columns: minmax(0, 1fr); }
+  .marge dd { margin-bottom: .6rem; }
+}
+.suite { border-top: var(--filet); padding-block: 1.4rem 2.6rem; }
+.suite ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0 2.5rem; margin-top: .4rem; }
+.suite li { padding-block: 1rem; border-bottom: var(--filet-fin); min-width: 0; }
+@media (min-width: 60rem) { .suite li { border-bottom: 0; } }
+
+/* ---------- À propos ---------- */
+.manifeste { font-family: var(--titre); font-size: clamp(2.2rem, 6.4vw, 4.6rem); line-height: 1.02; letter-spacing: -.01em; padding-block: 1.8rem; border-bottom: var(--filet); max-width: 18em; }
+.manifeste em { font-style: normal; color: var(--rouge); }
+.apropos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 3rem; }
+.apropos section { padding-block: 1.6rem 1.9rem; border-bottom: var(--filet-fin); min-width: 0; }
+.apropos h2 { font-family: var(--etiquette); font-weight: 700; font-size: 1.05rem; letter-spacing: .07em; text-transform: uppercase; color: var(--rouge); margin-bottom: .7rem; }
+.apropos p { max-width: 36rem; font-size: 1.12rem; }
+.apropos p + p { margin-top: .9em; }
+.apropos dl { margin: 0; max-width: 36rem; }
+.apropos dt { font-family: var(--etiquette); font-weight: 700; font-size: 1.4rem; line-height: 1.15; margin-top: .9rem; }
+.apropos dt:first-child { margin-top: 0; }
+.apropos dt a { text-decoration: none; }
+.apropos dt a:hover { color: var(--rouge); }
+.apropos dd { margin: .15rem 0 0; }
+@media (min-width: 60rem) { .apropos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Pied ---------- */
+.pied { border-top: var(--filet); }
+.pied .cadre { padding-block: 1.6rem 2.2rem; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.2rem 3rem; }
+.pied .logo { font-size: 3.2rem; }
+.pied ul { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; font-family: var(--etiquette); font-weight: 600; font-size: 1.1rem; }
+.pied ul a { text-decoration: none; }
+.pied ul a:hover { color: var(--rouge); }
+.pied small { font-family: var(--etiquette); font-size: .98rem; color: var(--gris); display: block; margin-top: .4rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  a { transition: color .12s ease, border-color .12s ease; }
+}
+</style>
+</head>
+<body>
+
+<!--AVIS-->
+
+<header class="entete">
+  <div class="cadre"><div>
+    <a class="logo" href="#accueil">Parallaxe</a>
+    <p class="signature">Idées, puissances et façons de vivre.<b>par Aleksa Radicevic</b></p>
+    <nav class="nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#essais" data-nav="essais">Essais</a></li>
+        <li><a href="#dossiers" data-nav="dossiers">Dossiers</a></li>
+        <li><a href="#carnet" data-nav="carnet">Carnet</a></li>
+        <li><a href="#themes" data-nav="themes">Thèmes</a></li>
+        <li><a href="#a-propos" data-nav="a-propos">À propos</a></li>
+      </ul>
+    </nav>
+  </div></div>
+</header>
+
+<main id="page" tabindex="-1"></main>
+
+<footer class="pied">
+  <div class="cadre">
+    <div>
+      <a class="logo" href="#accueil">Parallaxe</a>
+      <small>Une revue d’<a href="#a-propos">Aleksa Radicevic</a>. Un essai par mois, des notes entre-temps.</small>
+    </div>
+    <ul>
+      <li><a href="#essais">Essais</a></li>
+      <li><a href="#dossiers">Dossiers</a></li>
+      <li><a href="#carnet">Carnet</a></li>
+      <li><a href="#themes">Thèmes</a></li>
+      <li><a href="#a-propos">À propos</a></li>
+    </ul>
+  </div>
+</footer>
+
+
+
+<script>
+/* =====================================================================
+   CONTENU DE LA REVUE
+   ===================================================================== */
+const TERRITOIRES = [
+  { id: "pouvoirs", nom: "Politique", champ: "Géopolitique, histoire, institutions." },
+  { id: "idees", nom: "Idées", champ: "Philosophie, spiritualité, psychologie." },
+  { id: "sciences", nom: "Sciences", champ: "IA, informatique, astrophysique." },
+  { id: "arts", nom: "Arts", champ: "Musique, littérature, échecs." }
+];
+
+/* Les textes, dossiers et réglages sont dans le dossier contenu/ et se modifient depuis /admin. */
+/*CONTENU*/
+
+/* =====================================================================
+   MOTEUR D'AFFICHAGE (rien à modifier ici pour publier un texte)
+   ===================================================================== */
+const SIGNES = {
+  pouvoirs: '<rect x="8" y="34" width="24" height="58" fill="currentColor"/><rect x="38" y="10" width="26" height="82" fill="currentColor"/><rect x="70" y="48" width="22" height="44" fill="currentColor"/><g fill="var(--rouge)"><rect x="43" y="18" width="6" height="8"/><rect x="53" y="18" width="6" height="8"/><rect x="43" y="32" width="6" height="8"/><rect x="53" y="32" width="6" height="8"/><rect x="43" y="46" width="6" height="8"/><rect x="53" y="46" width="6" height="8"/></g>',
+  idees: '<circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="50" r="25" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="50" r="9" fill="var(--rouge)"/>',
+  sciences: '<g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square"><path d="M14 92 V58 L38 34 V14"/><path d="M50 92 V44"/><path d="M86 92 V70 L66 50 V30"/></g><circle cx="38" cy="12" r="8" fill="var(--rouge)"/><circle cx="50" cy="38" r="8" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="66" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="6"/>',
+  arts: '<g fill="currentColor"><rect x="8" y="8" width="21" height="21"/><rect x="50" y="8" width="21" height="21"/><rect x="29" y="29" width="21" height="21"/><rect x="71" y="29" width="21" height="21"/><rect x="8" y="50" width="21" height="21"/><rect x="29" y="71" width="21" height="21"/><rect x="71" y="71" width="21" height="21"/></g><rect x="50" y="50" width="21" height="21" fill="var(--rouge)"/>'
+};
+const signe = id => `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">${SIGNES[id]}</svg>`;
+
+const parId = id => TEXTES.find(t => t.id === id);
+const lesTextes = ids => (ids || []).map(parId).filter(Boolean);
+const territoire = id => TERRITOIRES.find(t => t.id === id);
+const dossier = id => DOSSIERS.find(d => d.id === id);
+const genre = t => t.type === "essai" ? "Essai" : (t.forme || "Note");
+const duree = t => t.minutes + " min de lecture";
+const tampon = t => t.exemple ? TAMPON : "";
+const TAMPON = '<span class="tampon">Texte d’exemple</span>';
+const etiquette = t => `<p class="etiquette"><a href="#theme-${t.territoire}">${territoire(t.territoire).nom}</a> · ${genre(t)}</p>`;
+
+function ligne(t) {
+  return `<li><article class="ligne ${t.type === "note" ? "fine" : ""}">
+    <div class="ligne-tete">${etiquette(t)}<span class="meta">${duree(t)}</span></div>
+    <div><h2><a href="#${t.id}">${t.titre}</a></h2><p class="chapeau">${t.chapeau}</p></div>
+  </article></li>`;
+}
+
+function pageAccueil() {
+  const u = parId(UNE), d = dossier(DOSSIER_UNE);
+  if (!u) return pageListe("Parallaxe", "Les premiers textes arrivent bientôt.", TEXTES);
+  return `
+  <div class="cadre">
+    <section class="bande une" aria-labelledby="une-titre" style="padding-bottom:0">
+      <div class="une-texte">
+        ${etiquette(u)}
+        <h1 id="une-titre"><a href="#${u.id}">${u.titre}</a></h1>
+        <p class="chapeau">${u.chapeau}</p>
+        <a class="lien-rouge" href="#${u.id}">Lire l’essai</a>
+      </div>
+      ${u.image ? `<figure class="plaque"><img src="${u.image}" alt="${u.alt || ""}" width="1528" height="1024"></figure>` : `<div class="affiche signe" aria-hidden="true" style="border-block:0">${signe(u.territoire)}</div>`}
+    </section>
+
+    ${d ? `<section class="bande" aria-labelledby="dossier-titre">
+      <div class="rangee dossier">
+        <div class="rangee-tete">
+          <p class="etiquette">Dossier</p>
+          <h2 id="dossier-titre"><a href="#${d.id}">${d.titre}</a></h2>
+          <span class="meta">${d.etat} · ${lesTextes(d.textes).length} textes</span>
+        </div>
+        <ul class="colonnes">
+          ${lesTextes(d.textes).map(t => `<li><article class="piece">
+            <span class="meta">${genre(t)}</span>
+            <h3><a href="#${t.id}">${t.titre}</a></h3>
+            <p>${t.chapeau}</p>
+          </article></li>`).join("")}
+        </ul>
+      </div>
+    </section>` : ""}
+
+    ${CARNET_UNE.length ? `<section class="bande" aria-labelledby="carnet-titre">
+      <div class="rangee">
+        <div class="rangee-tete">
+          <h2 class="etiquette" id="carnet-titre" style="font-family:var(--etiquette);font-weight:700;font-size:1.6rem">Carnet</h2>
+          <a class="meta" href="#carnet">Toutes les notes</a>
+        </div>
+        <ul class="colonnes">
+          ${lesTextes(CARNET_UNE).map(t => `<li><article class="note">
+            <span class="meta">${genre(t)}</span>
+            <h3><a href="#${t.id}">${t.titre}</a></h3>
+            <p>${t.chapeau}</p>
+          </article></li>`).join("")}
+        </ul>
+      </div>
+    </section>` : ""}
+  </div>
+
+  <section class="inverse" aria-labelledby="terr-titre">
+    <div class="cadre">
+      <div class="territoires-tete">
+        <h2 id="terr-titre">Thèmes</h2>
+        <a class="lien-rouge" href="#themes">Tous les textes</a>
+      </div>
+      <ul class="territoires">
+        ${TERRITOIRES.map(t => `<li><a class="territoire" href="#theme-${t.id}">${signe(t.id)}
+          <div><strong>${t.nom}</strong><span>${t.champ}</span></div></a></li>`).join("")}
+      </ul>
+    </div>
+  </section>
+
+  <section class="lettre" aria-labelledby="lettre-titre">
+    <div class="cadre">
+      <div>
+        <h2 id="lettre-titre">La lettre</h2>
+        <p>Un courriel quand un nouveau texte paraît.</p>
+      </div>
+      <span class="tampon">Bientôt</span>
+    </div>
+  </section>`;
+}
+
+function pageListe(titre, intro, textes) {
+  return `<div class="cadre">
+    <header class="tete-page"><h1>${titre}</h1><p class="intro">${intro}</p></header>
+    <ul class="liste">${textes.map(ligne).join("")}</ul>
+  </div>`;
+}
+
+function pageDossiers() {
+  return `<div class="cadre">
+    <header class="tete-page"><h1>Dossiers</h1>
+      <p class="intro">Plusieurs textes autour d’une même question, ajoutés au fil du temps.</p></header>
+    <ul class="liste">${DOSSIERS.map(d => `<li><article class="ligne">
+      <div class="ligne-tete"><p class="etiquette">${d.etat}</p><span class="meta">${lesTextes(d.textes).length} textes</span></div>
+      <div><h2><a href="#${d.id}">${d.titre}</a></h2><p class="chapeau">${d.intro}</p></div>
+    </article></li>`).join("")}</ul>
+  </div>`;
+}
+
+function pageDossier(d) {
+  return `<div class="cadre">
+    <header class="tete-page">
+      <p class="etiquette"><a href="#dossiers">Dossier</a> · ${d.etat}</p>
+      <h1>${d.titre}</h1><p class="intro">${d.intro}</p>
+    </header>
+    <ul class="liste">${lesTextes(d.textes).map(ligne).join("")}</ul>
+  </div>`;
+}
+
+function pageArchives(seul) {
+  const liste = seul ? TERRITOIRES.filter(t => t.id === seul) : TERRITOIRES;
+  return `<div class="cadre">
+    <header class="tete-page" style="border-bottom:0;padding-bottom:.6rem"><h1>Thèmes</h1>
+      <p class="intro">Tous les textes, classés par thème.</p></header>
+    <nav class="puces" aria-label="Filtrer par thème">
+      <a href="#themes" ${seul ? "" : 'aria-current="true"'}>Tous</a>
+      ${TERRITOIRES.map(t => `<a href="#theme-${t.id}" ${seul === t.id ? 'aria-current="true"' : ""}>${t.nom}</a>`).join("")}
+    </nav>
+    ${liste.map(t => {
+      const textes = TEXTES.filter(x => x.territoire === t.id);
+      return `<section class="bloc-territoire">
+        <header>${signe(t.id)}<div><h2>${t.nom}</h2><p>${t.champ}</p></div></header>
+        <ul class="liste">${textes.map(ligne).join("")}</ul>
+      </section>`;
+    }).join("")}
+  </div>`;
+}
+
+function pageTexte(t) {
+  const d = t.dossier && dossier(t.dossier);
+  const visuel = t.image
+    ? `<figure class="affiche photo"><img src="${t.image}" alt="${t.alt || ""}" width="1528" height="1024"></figure>`
+    : `<div class="affiche signe" aria-hidden="true">${signe(t.territoire)}</div>`;
+  return `<article>
+    <div class="cadre">
+      <header class="article-tete ${t.type === "note" ? "fine" : ""}">
+        ${etiquette(t)}
+        <h1>${t.titre}</h1>
+        <p class="chapeau">${t.chapeau}</p>
+        <div class="article-infos">${tampon(t)}<span class="meta">${duree(t)}</span></div>
+      </header>
+    </div>
+    ${visuel}
+    <div class="cadre">
+      <div class="article-corps">
+        <aside class="marge" aria-label="Fiche du texte">
+          <dl>
+            <dt>Auteur</dt><dd><a href="#a-propos">Aleksa Radicevic</a></dd>
+            <dt>Format</dt><dd><a href="#${t.type === "essai" ? "essais" : "carnet"}">${genre(t)}</a></dd>
+            <dt>Thème</dt><dd><a href="#theme-${t.territoire}">${territoire(t.territoire).nom}</a></dd>
+            ${d ? `<dt>Dossier</dt><dd><a href="#${d.id}">${d.titre}</a></dd>` : ""}
+          </dl>
+        </aside>
+        <div class="prose">
+          ${t.html}
+          ${(t.references || []).length ? `<section class="references" aria-labelledby="refs"><h2 id="refs">Références</h2>
+            <ul>${t.references.map(r => `<li>${r}</li>`).join("")}</ul></section>` : ""}
+        </div>
+      </div>
+      ${lesTextes(t.suites).length ? `<section class="suite" aria-labelledby="suite-titre">
+        <h2 id="suite-titre">À lire ensuite</h2>
+        <ul>${lesTextes(t.suites).map(s => `<li><article class="${s.type === "essai" ? "piece" : "note"}">
+          ${etiquette(s)}<h3><a href="#${s.id}">${s.titre}</a></h3><p>${s.chapeau}</p></article></li>`).join("")}</ul>
+      </section>` : ""}
+    </div>
+  </article>`;
+}
+
+function pageApropos() {
+  return `<div class="cadre">
+    <header class="tete-page"><h1>À propos</h1>
+      <p class="intro">Parallaxe est la revue d’Aleksa Radicevic. On y parle de politique, d’idées, de sciences et d’arts.</p></header>
+    <div class="apropos">
+      <section><h2>La revue</h2>
+        <p>Chaque texte part d’une question et cherche comment les choses fonctionnent&nbsp;: pourquoi une société tient, pourquoi une idée s’impose.</p>
+        <p>La politique et l’histoire des idées occupent le plus de place. La France et la Serbie y sont souvent comparées.</p></section>
+      <section><h2>Le nom</h2>
+        <p>La parallaxe est le déplacement apparent d’un objet lorsque l’observateur change de position. Le mot vient du grec <i>parallaxis</i>.</p>
+        <p>Les astronomes s’en servent pour mesurer la distance des étoiles.</p></section>
+      <section><h2>Les rubriques</h2>
+        <dl>
+          <dt><a href="#essais">Essais</a></dt><dd>Les textes longs, où une position est défendue.</dd>
+          <dt><a href="#dossiers">Dossiers</a></dt><dd>Plusieurs textes autour d’une même question, ajoutés au fil du temps.</dd>
+          <dt><a href="#carnet">Carnet</a></dt><dd>Notes de lecture, d’écoute et d’humeur. Parfois un poème.</dd>
+        </dl></section>
+      <section><h2>Les thèmes</h2>
+        <dl>${TERRITOIRES.map(t => `<dt><a href="#theme-${t.id}">${t.nom}</a></dt><dd>${t.champ}</dd>`).join("")}</dl></section>
+      <section><h2>Le rythme</h2>
+        <p>Un essai par mois, et des notes entre-temps.</p></section>
+      <section><h2>L’auteur</h2>
+        <p>Parallaxe est écrite par Aleksa Radicevic.</p>
+        <p>${TAMPON.replace("Texte d’exemple", "Présentation à écrire")}</p></section>
+    </div>
+  </div>`;
+}
+
+function afficher(premier) {
+  const route = (location.hash || "#accueil").slice(1) || "accueil";
+  let html, nav = "";
+  const t = parId(route), d = dossier(route);
+  if (t) { html = pageTexte(t); nav = t.type === "essai" ? "essais" : "carnet"; }
+  else if (d) { html = pageDossier(d); nav = "dossiers"; }
+  else if (route === "essais") { nav = route;
+    html = pageListe("Essais", "Les textes longs, où une position est défendue.", TEXTES.filter(x => x.type === "essai")); }
+  else if (route === "carnet") { nav = route;
+    html = pageListe("Carnet", "Notes de lecture, d’écoute et d’humeur.", TEXTES.filter(x => x.type === "note")); }
+  else if (route === "dossiers") { nav = route; html = pageDossiers(); }
+  else if (route === "a-propos") { nav = route; html = pageApropos(); }
+  else if (route === "themes" || route === "archives") { nav = "themes"; html = pageArchives(); }
+  else if (route.startsWith("theme-") && territoire(route.slice(6))) { nav = "themes"; html = pageArchives(route.slice(6)); }
+  else html = pageAccueil();
+
+  const page = document.getElementById("page");
+  page.innerHTML = html;
+  document.querySelectorAll("[data-nav]").forEach(a => {
+    if (a.dataset.nav === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  if (!premier) { window.scrollTo(0, 0); page.focus({ preventScroll: true }); }
+}
+window.addEventListener("hashchange", () => afficher(false));
+afficher(true);
+</script>
+</body>
+</html>

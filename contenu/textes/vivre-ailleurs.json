@@ -1,0 +1,21 @@
+{
+  "titre": "Pourquoi voulons-nous vivre ailleurs ?",
+  "type": "essai",
+  "theme": "pouvoirs",
+  "date": "2026-11-20",
+  "chapeau": "Ce que nos pays rêvés disent de nos désirs.",
+  "image": "/images/collage.jpg",
+  "alt": "Collage en noir et blanc sur disque rouge : un cavalier d’échecs, une tour d’habitation, un visage de statue et un circuit imprimé.",
+  "references": [
+    "Abdelmalek Sayad, *La Double Absence. Des illusions de l’émigré aux souffrances de l’immigré*, 1999.",
+    "Albert O. Hirschman, *Exit, Voice, and Loyalty*, 1970.",
+    "Benedict Anderson, *Imagined Communities*, 1983 (en français : *L’Imaginaire national*)."
+  ],
+  "suites": [
+    "faits",
+    "jouer-machine"
+  ],
+  "exemple": true,
+  "brouillon": false,
+  "body": "Chacun porte en soi un pays où il ne vit pas. Pour l’un, c’est le Japon des trains à l’heure. Pour l’autre, le Portugal des terrasses lentes, le Canada des grands espaces ou une Serbie d’enfance que les étés ont embellie. Ces pays existent sur les cartes. Ceux que nous désirons existent surtout dans notre tête.\n\nL’hypothèse de cet essai est simple : le pays rêvé est un autoportrait en négatif. Il rassemble ce qui nous manque ici. Celui qui étouffe sous les règles rêve d’un pays souple ; celui que le désordre épuise rêve d’un pays tenu.\n\n> Dis-moi où tu voudrais vivre, je te dirai ce que tu reproches à ta vie.\n\n## Un pays sans lundi matin\n\nNous connaissons l’ailleurs par les vacances, les films et les récits de ceux qui en reviennent. Autrement dit, nous le connaissons sans ses guichets, sans ses impôts, sans ses hivers et sans ses lundis matin. Le pays rêvé est un pays dont on a retiré l’administration. La comparaison est faussée dès le départ, puisque nous opposons le quotidien d’ici aux dimanches de là-bas.\n\nLe sociologue Abdelmalek Sayad a décrit le revers de ce mirage chez ceux qui sont réellement partis : absents du pays quitté, jamais tout à fait présents dans le pays rejoint. L’émigré découvre qu’on n’habite pas une image. On habite des horaires, une langue administrative et des voisins.\n\n## Partir ou prendre la parole\n\nL’économiste Albert Hirschman distinguait deux réponses au mécontentement : faire défection ou prendre la parole. Le rêve d’ailleurs est une défection imaginaire. Elle a un coût politique, car celui qui s’est déjà installé en pensée dans un autre pays cesse de demander des comptes au sien. Une société dont les membres rêvent tous de partir se réforme mal.\n\nQui a grandi entre deux pays connaît bien ce mécanisme. Chacun des deux sert tour à tour de refuge contre l’autre, et aucun n’est jamais jugé pour lui-même.\n\n## L’objection\n\nOn répondra que certains pays sont réellement mieux gouvernés, plus sûrs ou plus libres que d’autres, et que des millions de gens partent pour des raisons qui n’ont rien d’un fantasme. C’est exact, et il serait indécent de confondre l’exil contraint avec la rêverie du mécontent. La thèse ne vaut que pour l’ailleurs choisi, celui que l’on désire sans y être poussé.\n\nMême alors, le rêve dit quelque chose de vrai. Il désigne avec précision ce qui manque. Il mérite d’être lu comme un diagnostic avant d’être pris pour une adresse.\n"
+}

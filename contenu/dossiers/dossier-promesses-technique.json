@@ -1,0 +1,10 @@
+{
+  "titre": "Les promesses de la technique",
+  "etat": "Dossier en cours",
+  "intro": "Que valent les promesses de la technique ? L’IA, les échecs, et Condorcet relu de près.",
+  "textes": [
+    "penser-machines",
+    "jouer-machine",
+    "relire-condorcet"
+  ]
+}

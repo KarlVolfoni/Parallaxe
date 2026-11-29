@@ -1,0 +1,20 @@
+{
+  "titre": "Jouer après la machine",
+  "type": "essai",
+  "theme": "arts",
+  "date": "2026-11-08",
+  "chapeau": "Pourquoi continuer à jouer aux échecs quand une machine calcule mieux.",
+  "references": [
+    "Bernard Suits, *The Grasshopper. Games, Life and Utopia*, 1978.",
+    "Garry Kasparov, *Deep Thinking*, 2017.",
+    "Roger Caillois, *Les Jeux et les Hommes*, 1958.",
+    "Johan Huizinga, *Homo ludens*, 1938."
+  ],
+  "suites": [
+    "penser-machines",
+    "musique-emotion"
+  ],
+  "exemple": true,
+  "brouillon": false,
+  "body": "En mai 1997, à New York, l’ordinateur Deep Blue bat Garry Kasparov, champion du monde en titre. Beaucoup annoncent alors la fin des échecs : à quoi bon un jeu dont la machine détient les meilleures réponses ? Près de trente ans plus tard, le jeu n’a rien perdu de son public, et des millions de parties se jouent en ligne chaque jour.\n\nLe paradoxe n’en est un que si l’on se trompe sur ce qu’est un jeu. Si les échecs étaient un problème à résoudre, la machine les aurait vidés de leur intérêt. Personne ne pose plus à la main des multiplications à huit chiffres pour le plaisir.\n\n## L’obstacle volontaire\n\nLe philosophe Bernard Suits définissait le jeu comme la tentative volontaire de surmonter des obstacles qui ne sont pas nécessaires. Le coureur de marathon sait qu’une voiture irait plus vite. L’existence de la voiture ne retire rien à sa course, parce que le but n’a jamais été d’arriver.\n\nAux échecs, le but n’a jamais été de connaître le meilleur coup. Il est de le trouver soi-même, avec une mémoire faillible, une pendule qui tourne et un adversaire en face.\n\n> Le but n’a jamais été d’arriver.\n\n## Ce que la machine a changé\n\nElle a pourtant transformé la pratique. Les ouvertures se préparent avec elle, les parties s’analysent avec elle, et les joueurs d’aujourd’hui ont appris à ses côtés des coups qu’aucun manuel n’aurait osé recommander. La machine est devenue partenaire d’entraînement et juge de paix. Elle a aussi apporté le soupçon de triche, qui empoisonne les tournois.\n\nLes échecs ont ainsi une longueur d’avance sur le reste de nos activités. Ils montrent ce que devient une pratique humaine lorsqu’une machine y excelle : elle continue, et l’on voit mieux ce qu’on y cherchait.\n\n## L’objection\n\nCe raisonnement vaut pour un jeu, où l’effort est le but. Il ne console pas le traducteur, le comptable ou l’illustrateur, dont le travail avait pour but un résultat et un salaire. L’objection porte : les échecs ne disent rien de l’emploi.\n\nIls disent quelque chose du sens. Parmi nos activités, lesquelles tenons-nous à accomplir nous-mêmes, même mal, même lentement ? La réponse dessine la part de la vie que nous ne voudrons pas déléguer.\n"
+}

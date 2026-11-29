@@ -1,0 +1,18 @@
+{
+  "titre": "Ce que les faits ne peuvent pas",
+  "type": "note",
+  "forme": "Objection",
+  "theme": "idees",
+  "date": "2026-10-30",
+  "chapeau": "Pourquoi certaines visions du monde résistent aux démentis.",
+  "references": [
+    "Leon Festinger, Henry Riecken et Stanley Schachter, *When Prophecy Fails*, 1956."
+  ],
+  "suites": [
+    "vivre-ailleurs",
+    "relire-condorcet"
+  ],
+  "exemple": true,
+  "brouillon": false,
+  "body": "En 1956, le psychologue Leon Festinger publie l’étude d’un petit groupe qui attendait la fin du monde pour une date précise. La date passe, rien n’arrive. Une partie des fidèles en sort plus convaincue qu’avant.\n\nOn en tire d’ordinaire une leçon sur la crédulité des autres. L’objection est qu’une vision du monde ne se réduit pas à une somme d’affirmations que l’on vérifierait une à une. Elle sert à s’orienter, à savoir qui sont les siens, à donner un sens à ce qui arrive. Un fait contraire abîme une affirmation. Il laisse intact le besoin auquel la vision répondait.\n\nIl faudrait donc cesser de s’étonner que les faits ne suffisent pas. On ne quitte une vision du monde que pour une autre, qui rend les mêmes services.\n"
+}

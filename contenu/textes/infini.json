@@ -1,0 +1,16 @@
+{
+  "titre": "L’infini à portée de pensée",
+  "type": "note",
+  "forme": "Observation",
+  "theme": "sciences",
+  "date": "2026-11-02",
+  "chapeau": "Il existe des infinis plus grands que d’autres, et cela se démontre en quelques lignes.",
+  "references": [],
+  "suites": [
+    "musique-emotion",
+    "penser-machines"
+  ],
+  "exemple": true,
+  "brouillon": false,
+  "body": "Georg Cantor a montré à la fin du XIX<sup>e</sup> siècle qu’il existe plusieurs tailles d’infini. Il y a autant de nombres pairs que de nombres entiers, ce qui heurte déjà l’intuition. Mais il y a strictement plus de nombres réels que d’entiers, et aucune liste, même infinie, ne peut les contenir tous.\n\nLe plus frappant est la disproportion entre l’objet et l’outil. La démonstration tient en quelques lignes. Un esprit fini, avec un crayon, établit une vérité sur ce qu’il ne pourra jamais parcourir.\n\nCela mérite qu’on s’y arrête avant de parler des limites de la raison. Elle a des limites, sans doute. Elle a aussi cette portée étrange, que rien dans notre histoire d’animal ne laissait prévoir.\n"
+}

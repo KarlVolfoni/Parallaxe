@@ -1,0 +1,18 @@
+{
+  "titre": "Relire Condorcet",
+  "type": "note",
+  "forme": "Lecture",
+  "theme": "idees",
+  "date": "2026-11-06",
+  "chapeau": "Un penseur du progrès écrit son livre le plus confiant en se cachant de la Terreur.",
+  "references": [
+    "Condorcet, *Esquisse d’un tableau historique des progrès de l’esprit humain*, 1795."
+  ],
+  "suites": [
+    "penser-machines",
+    "faits"
+  ],
+  "exemple": true,
+  "brouillon": false,
+  "body": "Condorcet rédige l’*Esquisse d’un tableau historique des progrès de l’esprit humain* en 1793 et 1794, caché à Paris alors qu’il est proscrit. Il meurt en prison peu après. Le livre paraît en 1795.\n\nIl y annonce un perfectionnement indéfini de l’espèce humaine. Les sciences progressent, donc l’instruction se répand, donc les mœurs et les institutions s’améliorent. Tout l’optimisme technique d’aujourd’hui tient dans ce « donc ».\n\nLa lecture critique commence ici. Que le savoir s’accumule est un fait. Que la sagesse suive est une hypothèse, et l’homme qui la formule est pourchassé par un régime qui se réclame de la raison. Le contraste entre le texte et les circonstances de son écriture vaut à lui seul une réfutation partielle.\n\nCondorcet pose malgré tout la bonne question aux promesses de la technique : à quoi reconnaît-on un progrès, et qui en tient le compte ?\n"
+}
